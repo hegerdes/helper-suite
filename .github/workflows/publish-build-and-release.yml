@@ -48,7 +48,8 @@ jobs:
         id: releases
         run: |
           echo "CRUN_TAG=$(curl -sL https://api.github.com/repos/containers/crun/releases/latest | jq -r .tag_name)" >> "$GITHUB_OUTPUT"
-          echo "LIBKRUN_TAG=$(curl -sL https://api.github.com/repos/containers/libkrun/releases/latest | jq -r .tag_name)" >> "$GITHUB_OUTPUT"
+          echo "LIBKRUN_TAG=stable-1.19.x" >> "$GITHUB_OUTPUT"
+        # echo "LIBKRUN_TAG=$(curl -sL https://api.github.com/repos/containers/libkrun/releases/latest | jq -r .tag_name)" >> "$GITHUB_OUTPUT"
 
       - name: Checkout crun
         uses: actions/checkout@v6
